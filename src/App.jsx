@@ -11,7 +11,7 @@ import WhatsAppButton from './components/WhatsAppButton';
 import ScrollToTop from './components/ScrollToTop';
 import SiteUnavailable from './components/SiteUnavailable';
 
-const SHOW_SITE_UNAVAILABLE = false;
+const SHOW_SITE_UNAVAILABLE = true;
 
 function AppContent() {
   const location = useLocation();
