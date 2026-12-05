@@ -15,8 +15,8 @@ const pageDescription = 'Get to know L Studio Family Salon in Thrissur — our E
 const pageImage = `${siteUrl}/assets/blacklogo-D.png`;
 
 const studios = [
-  { name: 'L Studio East Fort', url: 'https://eastfortthrissur.lstudiosalons.com' },
-  { name: 'L Studio Shoba City', url: 'https://shobhacitythrissur.lstudiosalons.com' },
+  { name: 'L Studio East Fort', url: 'https://eastfortthrissur.lstudiosalons.in' },
+  { name: 'L Studio Shoba City', url: 'https://sobhacitythrissur.lstudiosalons.in' },
 ];
 
 const structuredData = {
