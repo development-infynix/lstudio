@@ -6,15 +6,18 @@ import styles from './About.module.css';
 
 import image1 from '../assets/store4.webp';
 import image2 from '../assets/store1.webp';
-import image3 from '../assets/store3.webp';
-import image4 from '../assets/store4.webp';
 import image5 from '../assets/store5.webp';
 import image6 from '../assets/store6.webp';
 
 const siteUrl = 'https://www.lstudiosalons.in';
 const pageTitle = 'About L Studio | Family Salon in Thrissur, Kerala';
-const pageDescription = 'Get to know L Studio Family Salon, a trusted family salon in Thrissur, Kerala, focused on professional salon care, hair styling, grooming and beauty experiences.';
+const pageDescription = 'Get to know L Studio Family Salon in Thrissur — our East Fort and Shoba City studios offer professional hair styling, grooming and beauty care, with one uncompromising standard across both.';
 const pageImage = `${siteUrl}/assets/blacklogo-D.png`;
+
+const studios = [
+  { name: 'L Studio East Fort', url: 'https://eastfortthrissur.lstudiosalons.com' },
+  { name: 'L Studio Shoba City', url: 'https://shobhacitythrissur.lstudiosalons.com' },
+];
 
 const structuredData = {
   '@context': 'https://schema.org',
@@ -37,7 +40,18 @@ const structuredData = {
         postalCode: '680001',
         addressCountry: 'IN'
       }
-    }
+    },
+    branch: studios.map((studio) => ({
+      '@type': 'BeautySalon',
+      name: studio.name,
+      url: studio.url,
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Thrissur',
+        addressRegion: 'Kerala',
+        addressCountry: 'IN'
+      }
+    }))
   }
 };
 
@@ -48,8 +62,8 @@ const structuredData = {
 const stats = [
   { value: '2025', label: 'Est. In Thrissur' },
   { value: '100+', label: 'Professionals' },
-  { value: '04', label: 'Branches' },
-  { value: '02', label: 'Signature Brands' },
+  { value: '02', label: 'Thrissur Studios' },
+  { value: '01', label: 'Standard Of Care' },
 ];
 
 const milestones = [
@@ -61,21 +75,9 @@ const milestones = [
   },
   {
     tag: 'Today',
-    title: 'Two Brands, One Standard',
-    copy: '100 talented professionals now carry the name forward across two distinctive houses — L Studio and Hair Studio De Luxe.',
-  },
-  {
-    tag: '04',
-    title: 'Branches Across Kerala',
-    copy: 'Thrissur, Edappal, Pattambi and K Mall Kakkatil — four rooms, one uncompromising idea of what a salon should feel like.',
-    thumb: image3
-  },
-  {
-    tag: 'Next',
-    title: 'Perumpilavu',
-    copy: 'Our newest chapter is already under construction, and it\u2019s coming soon.',
-    badge: 'Coming Soon',
-    thumb: image4
+    title: 'Two Studios, One Standard',
+    copy: '100 talented professionals now carry the L Studio name forward across two Thrissur homes — East Fort and Shoba City. Same care, same standard, two addresses.',
+    links: studios
   },
 ];
 
@@ -164,11 +166,11 @@ const About = () => {
               </p>
               <p>
                 That single idea grew into one of Kerala&#8217;s leading names in beauty and
-                wellness. Today the company proudly manages two distinctive houses —
-                L Studio and Hair Studio De Luxe — through a team of 100 talented
-                professionals across four branches, with a fifth already taking shape
-                in Perumpilavu.
+                wellness. Today, L Studio welcomes clients at two homes in Thrissur —
+                East Fort and Shoba City — carried forward by a team of 100 talented
+                professionals who keep one uncompromising standard across both.
               </p>
+
             </div>
 
           </div>
@@ -185,7 +187,7 @@ const About = () => {
                 <img src={image5} alt="Featured Milestone" />
               </div>
               <span className={styles.featuredEyebrow}>How We Grew</span>
-              <h3 className={styles.featuredTitle}>From One Chair to Five Addresses</h3>
+              <h3 className={styles.featuredTitle}>From One Chair to Two Thrissur Homes</h3>
             </div>
 
             {/* Right Column: List Timeline */}
@@ -202,6 +204,15 @@ const About = () => {
                       <span className={styles.timelineTag}>{m.tag}</span>
                       <h4>{m.title}</h4>
                       <p>{m.copy}</p>
+                      {m.links && (
+                        <div className={styles.timelineLinks}>
+                          {m.links.map((link) => (
+                            <a key={link.name} href={link.url} className={styles.timelineLink}>
+                              {link.name} <span aria-hidden="true">&#8599;</span>
+                            </a>
+                          ))}
+                        </div>
+                      )}
                       {m.badge && <span className={styles.timelineBadge}>{m.badge}</span>}
                     </div>
                     {m.thumb && (

@@ -185,6 +185,7 @@
   margin-bottom: 20px;
 }
 
+
 .timelineSection {
   padding: 120px 0 150px;
   background-color: var(--ivory-deep);
@@ -302,6 +303,30 @@
   font-size: 0.85rem;
   color: var(--taupe);
   line-height: 1.7;
+}
+
+.timelineLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: 12px;
+}
+
+.timelineLink {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--gold-line);
+  padding-bottom: 3px;
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.timelineLink:hover {
+  color: var(--gold);
+  border-color: var(--gold-bright);
 }
 
 .timelineThumb {
