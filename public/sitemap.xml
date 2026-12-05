@@ -41,4 +41,20 @@
     <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.lstudiosalons.in/contact" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.lstudiosalons.in/contact" />
   </url>
+  <url>
+    <loc>https://eastfortthrissur.lstudiosalons.com/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://eastfortthrissur.lstudiosalons.com/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eastfortthrissur.lstudiosalons.com/" />
+  </url>
+  <url>
+    <loc>https://shobhacitythrissur.lstudiosalons.com/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://shobhacitythrissur.lstudiosalons.com/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shobhacitythrissur.lstudiosalons.com/" />
+  </url>
 </urlset>
