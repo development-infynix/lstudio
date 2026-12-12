@@ -12,8 +12,13 @@
  */
 (function () {
   var GA4_ID = '';
-  var ADS_ID = '';
-  var ADS_LABELS = { call: '', whatsapp: '', directions: '', booking: '' };
+  var ADS_ID = 'AW-17994581368'; // Atmosot x Infynix Growth Marketing
+  var ADS_LABELS = {
+    call: 'LRPtCNH4gcsdEPiKvoRD',       // Website - Call click
+    whatsapp: 'gAJbCNT4gcsdEPiKvoRD',   // Website - WhatsApp click
+    directions: '-ev_CNr4gcsdEPiKvoRD', // Website - Directions click
+    booking: 'qzM3CNf4gcsdEPiKvoRD'     // Website - Booking form
+  };
 
   if (window.__salonTrack) return;
   window.__salonTrack = true;
