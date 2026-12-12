@@ -15,6 +15,22 @@ const FACEBOOK = 'https://www.facebook.com/lstudiosalontrissur/';
 const UPDATED = '2026-12-12';
 // Same tracking as the main site (calls, WhatsApp, directions); edit IDs in public/track.js.
 const TRACK = readFileSync(join(root, 'public/track.js'), 'utf8');
+import { dirUrl, statusTag, STATUS_JS, KIT_CSS, gettingHere, bookLink } from './landing-kit.mjs';
+
+// Road distance (km) and typical drive time (min) from Google Maps, checked 2026-12-12.
+const ROUTES = {
+  eastfort: [['Sakthan Thampuran bus stand', 'Sakthan Thampuran Private Bus Stand, Thrissur', 1.7, 4], ['Swaraj Round', 'Swaraj Round, Thrissur', 2.1, 4], ['Kuriachira', 'Kuriachira, Thrissur', 2.4, 5], ['Thrissur railway station', 'Thrissur Railway Station', 2.6, 8]],
+  shobhacity: [['Punkunnam', 'Punkunnam, Thrissur', 3.6, 7], ['Ayyanthole', 'Ayyanthole, Thrissur', 4.4, 10], ['Swaraj Round', 'Swaraj Round, Thrissur', 6.3, 12], ['Thrissur railway station', 'Thrissur Railway Station', 6.6, 14], ['Mundur', 'Mundur, Thrissur, Kerala', 6.7, 10]],
+};
+const ARRIVE = {
+  eastfort: 'In Fathima Nagar on the East Fort side of Thrissur, about 2 km (4 minutes) from Swaraj Round.',
+  shobhacity: 'On the ground floor of Sobha City Mall, Puzhakkal, near the entrance. Mall parking is available.',
+};
+// Names Google Maps resolves to each Business Profile (tested 2026-12-12).
+const DEST = {
+  eastfort: 'L Studio Salon, Fathima Nagar, East Fort, Thrissur',
+  shobhacity: 'L Studio Salon Sobha Mall, Sobha City Mall, Puzhakkal, Thrissur',
+};
 const META_PIXEL = '1552659762939038';
 const PIXEL = `<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${META_PIXEL}');fbq('track','PageView');</script>`;
 
@@ -129,6 +145,7 @@ function page(s) {
   const other = SALONS.find((o) => o.dir !== s.dir);
   const wa = `https://wa.me/${s.phone.replace(/\D/g, '')}?text=${encodeURIComponent(`Hi L Studio ${s.short}, I would like to book an appointment.`)}`;
   const maps = `https://maps.google.com/?cid=${s.cid}`;
+  const go = dirUrl(DEST[s.dir]);
   const embed = `https://www.google.com/maps?q=${encodeURIComponent(`${s.name}, ${s.street}, ${s.locality} ${s.postal}`)}&output=embed`;
 
   const schema = {
@@ -258,6 +275,8 @@ function page(s) {
     footer a{margin:0 10px;text-decoration:none;border-bottom:1px solid var(--gold)}
     .sticky{position:fixed;left:0;right:0;bottom:0;display:none;z-index:5;box-shadow:0 -4px 18px rgba(0,0,0,.15)}
     .sticky a{flex:1;text-align:center;padding:15px 8px;font-weight:600;text-decoration:none;font-size:.9rem}
+    ${KIT_CSS}
+    .card a.book{color:#8a6436}
     @media(max-width:760px){.split,.facts{grid-template-columns:1fr}.section{padding:56px 20px}.top nav{display:none}.sticky{display:flex}.hero{min-height:64vh}}
   </style>
 </head>
@@ -277,11 +296,11 @@ function page(s) {
     <div class="hero-inner">
       <span class="eyebrow">L Studio Premium Family Salon &middot; Thrissur</span>
       <h1>${esc(s.name.replace('L Studio Salon ', 'L Studio '))}: family salon in ${s.short === 'East Fort' ? 'East Fort, Thrissur' : 'Puzhakkal, Thrissur'}</h1>
-      <p><span class="stars">★ ${s.rating}</span> from ${s.reviews} Google reviews &middot; Open ${esc(s.hoursText)}</p>
+      <p><span class="stars">★ ${s.rating}</span> from ${s.reviews} Google reviews &middot; Open ${esc(s.hoursText)} ${statusTag(s.opens, s.closes)}</p>
       <div class="btns">
         <a class="btn" href="tel:${s.phone}">Call ${esc(s.phoneDisplay)}</a>
-        <a class="btn ghost" href="${wa}" target="_blank" rel="noopener">Book on WhatsApp</a>
-        <a class="btn ghost" href="${maps}" target="_blank" rel="noopener">Directions</a>
+        <a class="btn wa" href="${wa}" target="_blank" rel="noopener">Book on WhatsApp</a>
+        <a class="btn ghost" href="${go}" target="_blank" rel="noopener">Directions</a>
       </div>
     </div>
   </section>
@@ -294,16 +313,18 @@ function page(s) {
       <div class="facts">
         <div><strong>Address</strong>${esc(s.street)}, ${esc(s.locality)}, Kerala ${s.postal}</div>
         <div><strong>Phone &amp; WhatsApp</strong><a href="tel:${s.phone}">${esc(s.phoneDisplay)}</a></div>
-        <div><strong>Opening hours</strong>${esc(s.hoursText)}</div>
+        <div><strong>Opening hours</strong>${esc(s.hoursText)} ${statusTag(s.opens, s.closes)}</div>
         <div><strong>Google rating</strong>★ ${s.rating} (${s.reviews} reviews) &middot; <a href="${maps}" target="_blank" rel="noopener" data-track="none">read reviews</a></div>
       </div>
     </section>
+
+${gettingHere({ destination: DEST[s.dir], arrive: ARRIVE[s.dir], address: `${s.street}, ${s.locality}, Kerala ${s.postal}`, phone: s.phone, embed, mapTitle: `Map to ${s.name}`, routes: ROUTES[s.dir] })}
 
     <section class="section" style="padding-top:0">
       <h2>Services at L Studio ${esc(s.short)}</h2>
       <p class="lead">${esc(s.known)}</p>
       <div class="grid">
-        ${SERVICES.map(([t, d]) => `<div class="card"><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('\n        ')}
+        ${SERVICES.map(([t, d]) => `<div class="card"><h3>${esc(t)}</h3><p>${esc(d)}</p><a class="book" href="${bookLink(s.phone, `L Studio ${s.short}`, t)}" target="_blank" rel="noopener">Book ${esc(t.toLowerCase())} &rarr;</a></div>`).join('\n        ')}
       </div>
     </section>
 
@@ -313,20 +334,8 @@ function page(s) {
       <table>
         ${PRICES.map(([n, p]) => `<tr><td>${esc(n)}</td><td>from ${esc(p)}</td></tr>`).join('\n        ')}
       </table>
+      <div class="btns" style="margin-top:22px"><a class="btn wa" href="${bookLink(s.phone, `L Studio ${s.short}`, 'a price check for my hair length / treatment')}" target="_blank" rel="noopener">Ask your exact price on WhatsApp</a></div>
       <p class="note">Full list of 100+ services on the <a href="${MAIN}/menu">L Studio price menu</a>. Prices updated ${UPDATED}.</p>
-    </section>
-
-    <section class="section split" style="padding-top:0">
-      <div>
-        <h2>How to find us</h2>
-        <p class="lead">${esc(s.street)}, ${esc(s.locality)}, Kerala ${s.postal}.</p>
-        <p class="lead">${esc(s.area)}</p>
-        <div class="btns" style="margin-top:20px">
-          <a class="btn dark" href="${maps}" target="_blank" rel="noopener">Open in Google Maps</a>
-          <a class="btn dark" href="tel:${s.phone}">Call the salon</a>
-        </div>
-      </div>
-      <iframe class="map" title="Map to ${esc(s.name)}" src="${embed}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
     </section>
 
     <section class="section" style="padding-top:0">
@@ -357,8 +366,9 @@ function page(s) {
   <div class="sticky">
     <a href="tel:${s.phone}" style="background:var(--gold-bright);color:var(--ink)">Call now</a>
     <a href="${wa}" target="_blank" rel="noopener" style="background:#1f7a4d;color:#fff">WhatsApp</a>
-    <a href="${maps}" target="_blank" rel="noopener" style="background:var(--ink);color:#fff">Directions</a>
+    <a href="${go}" target="_blank" rel="noopener" style="background:var(--ink);color:#fff">Directions</a>
   </div>
+<script>${STATUS_JS}</script>
 ${PIXEL}
 <script>${TRACK}</script>
 </body>
