@@ -233,7 +233,7 @@ function page(s) {
     h2{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:500;margin:0 0 18px;line-height:1.2}
     h3{font-family:Georgia,serif;font-weight:500;margin:0 0 6px;font-size:1.12rem}
     .lead{font-size:1.05rem;color:var(--taupe);max-width:780px}
-    .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:8px}
+    .facts{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:8px}
     .facts div{background:#fff;padding:22px}
     .facts strong{display:block;font-size:.72rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
     .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:28px}
@@ -254,7 +254,7 @@ function page(s) {
     footer a{margin:0 10px;text-decoration:none;border-bottom:1px solid var(--gold)}
     .sticky{position:fixed;left:0;right:0;bottom:0;display:none;z-index:5;box-shadow:0 -4px 18px rgba(0,0,0,.15)}
     .sticky a{flex:1;text-align:center;padding:15px 8px;font-weight:600;text-decoration:none;font-size:.9rem}
-    @media(max-width:760px){.split{grid-template-columns:1fr}.section{padding:56px 20px}.top nav{display:none}.sticky{display:flex}.hero{min-height:64vh}}
+    @media(max-width:760px){.split,.facts{grid-template-columns:1fr}.section{padding:56px 20px}.top nav{display:none}.sticky{display:flex}.hero{min-height:64vh}}
   </style>
 </head>
 <body>
