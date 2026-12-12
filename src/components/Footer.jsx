@@ -58,7 +58,7 @@ const Footer = () => {
               
               <div className={styles.contactList}>
                 {salons.map((salon) => (
-                  <div className={styles.contactItem} key={salon.id}>
+                  <div className={styles.contactItem} key={salon.id} data-salon={salon.id}>
                     <MapPin size={20} className={styles.contactIcon} />
                     <div>
                       <p><a href={salon.url}>{salon.short}</a>: {salon.street}, {salon.locality} {salon.postalCode}</p>

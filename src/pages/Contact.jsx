@@ -45,6 +45,7 @@ const Contact = () => {
         (result) => {
           console.log(result.text);
           setStatus('Message sent successfully!');
+          window.trackLead?.('booking', 'contact_form');
           e.target.reset();
         },
         (error) => {
@@ -146,7 +147,7 @@ return (
               <div className={styles.infoBlock}>
                 <h3 className={styles.sectionTitle}>Our Thrissur Salons</h3>
                 {salons.map((salon) => (
-                  <div className={styles.location} key={salon.id}>
+                  <div className={styles.location} key={salon.id} data-salon={salon.id}>
                     <h4>{salon.short.toUpperCase()}</h4>
                     <p>
                       {salon.street}<br />

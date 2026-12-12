@@ -3,7 +3,7 @@
 // Edit the SALONS data below (hours, phone, prices) and re-run; the output
 // lives in public/subdomains/<dir>/index.html and is plain HTML (no JS needed),
 // so Google sees the full content without rendering the React app.
-import { writeFileSync, mkdirSync } from 'node:fs';
+import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -13,6 +13,10 @@ const EMAIL = 'lstudio.ef@gmail.com';
 const INSTAGRAM = 'https://www.instagram.com/lstudio_salon_/';
 const FACEBOOK = 'https://www.facebook.com/lstudiosalontrissur/';
 const UPDATED = '2026-12-12';
+// Same tracking as the main site (calls, WhatsApp, directions); edit IDs in public/track.js.
+const TRACK = readFileSync(join(root, 'public/track.js'), 'utf8');
+const META_PIXEL = '1552659762939038';
+const PIXEL = `<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${META_PIXEL}');fbq('track','PageView');</script>`;
 
 // Starting prices taken from src/data/menuCategories.js (the /menu page).
 const PRICES = [
@@ -257,7 +261,7 @@ function page(s) {
     @media(max-width:760px){.split,.facts{grid-template-columns:1fr}.section{padding:56px 20px}.top nav{display:none}.sticky{display:flex}.hero{min-height:64vh}}
   </style>
 </head>
-<body>
+<body data-salon="${s.dir}">
   <header class="top">
     <a class="brand" href="${MAIN}/">L Studio</a>
     <nav aria-label="Main">
@@ -355,6 +359,8 @@ function page(s) {
     <a href="${wa}" rel="noopener" style="background:#1f7a4d;color:#fff">WhatsApp</a>
     <a href="${maps}" rel="noopener" style="background:var(--ink);color:#fff">Directions</a>
   </div>
+${PIXEL}
+<script>${TRACK}</script>
 </body>
 </html>
 `;
