@@ -58,14 +58,20 @@
   }
 
   // type: call | whatsapp | directions | booking
-  window.trackLead = function (type, salon) {
+  // done (optional) runs once the hits are sent, or after 800 ms at most.
+  window.trackLead = function (type, salon, done) {
+    var finished = false;
+    function finish() { if (!finished && done) { finished = true; done(); } }
     var now = Date.now();
-    if (last[type] && now - last[type] < 1500) return; // ignore double taps
+    if (last[type] && now - last[type] < 1500) { finish(); return; } // ignore double taps
     last[type] = now;
+    if (done) setTimeout(finish, 800);
     var params = { salon: salon || 'website', page_path: location.pathname, transport_type: 'beacon' };
     window.dataLayer.push({ event: 'salon_' + type, salon: params.salon });
     gtag('event', GA4_EVENT[type], params);
-    if (ADS_ID && ADS_LABELS[type]) gtag('event', 'conversion', { send_to: ADS_ID + '/' + ADS_LABELS[type] });
+    if (ADS_ID && ADS_LABELS[type]) {
+      gtag('event', 'conversion', { send_to: ADS_ID + '/' + ADS_LABELS[type], transport_type: 'beacon', event_callback: finish });
+    } else { setTimeout(finish, 0); }
     if (typeof window.fbq === 'function') window.fbq('track', META_EVENT[type], { content_name: params.salon });
   };
 
@@ -78,8 +84,19 @@
 
   document.addEventListener('click', function (e) {
     var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
-    if (!a) return;
+    if (!a || a.getAttribute('data-track') === 'none') return;
     var t = typeOf(a.getAttribute('href') || '');
-    if (t) window.trackLead(t, salonFrom(a));
+    if (!t) return;
+    // A link that replaces this page (WhatsApp/Maps in the same tab) can kill
+    // the hit before it is sent, so hold the navigation until it is out.
+    var sameTab = t !== 'call' && (a.target || '').toLowerCase() !== '_blank' &&
+      !e.defaultPrevented && !e.ctrlKey && !e.metaKey && !e.shiftKey && e.button === 0;
+    if (sameTab) {
+      e.preventDefault();
+      var href = a.href;
+      window.trackLead(t, salonFrom(a), function () { location.href = href; });
+    } else {
+      window.trackLead(t, salonFrom(a));
+    }
   }, true);
 })();

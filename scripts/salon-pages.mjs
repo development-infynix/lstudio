@@ -280,8 +280,8 @@ function page(s) {
       <p><span class="stars">★ ${s.rating}</span> from ${s.reviews} Google reviews &middot; Open ${esc(s.hoursText)}</p>
       <div class="btns">
         <a class="btn" href="tel:${s.phone}">Call ${esc(s.phoneDisplay)}</a>
-        <a class="btn ghost" href="${wa}" rel="noopener">Book on WhatsApp</a>
-        <a class="btn ghost" href="${maps}" rel="noopener">Directions</a>
+        <a class="btn ghost" href="${wa}" target="_blank" rel="noopener">Book on WhatsApp</a>
+        <a class="btn ghost" href="${maps}" target="_blank" rel="noopener">Directions</a>
       </div>
     </div>
   </section>
@@ -295,7 +295,7 @@ function page(s) {
         <div><strong>Address</strong>${esc(s.street)}, ${esc(s.locality)}, Kerala ${s.postal}</div>
         <div><strong>Phone &amp; WhatsApp</strong><a href="tel:${s.phone}">${esc(s.phoneDisplay)}</a></div>
         <div><strong>Opening hours</strong>${esc(s.hoursText)}</div>
-        <div><strong>Google rating</strong>★ ${s.rating} (${s.reviews} reviews) &middot; <a href="${maps}" rel="noopener">read reviews</a></div>
+        <div><strong>Google rating</strong>★ ${s.rating} (${s.reviews} reviews) &middot; <a href="${maps}" target="_blank" rel="noopener" data-track="none">read reviews</a></div>
       </div>
     </section>
 
@@ -322,7 +322,7 @@ function page(s) {
         <p class="lead">${esc(s.street)}, ${esc(s.locality)}, Kerala ${s.postal}.</p>
         <p class="lead">${esc(s.area)}</p>
         <div class="btns" style="margin-top:20px">
-          <a class="btn dark" href="${maps}" rel="noopener">Open in Google Maps</a>
+          <a class="btn dark" href="${maps}" target="_blank" rel="noopener">Open in Google Maps</a>
           <a class="btn dark" href="tel:${s.phone}">Call the salon</a>
         </div>
       </div>
@@ -356,8 +356,8 @@ function page(s) {
 
   <div class="sticky">
     <a href="tel:${s.phone}" style="background:var(--gold-bright);color:var(--ink)">Call now</a>
-    <a href="${wa}" rel="noopener" style="background:#1f7a4d;color:#fff">WhatsApp</a>
-    <a href="${maps}" rel="noopener" style="background:var(--ink);color:#fff">Directions</a>
+    <a href="${wa}" target="_blank" rel="noopener" style="background:#1f7a4d;color:#fff">WhatsApp</a>
+    <a href="${maps}" target="_blank" rel="noopener" style="background:var(--ink);color:#fff">Directions</a>
   </div>
 ${PIXEL}
 <script>${TRACK}</script>

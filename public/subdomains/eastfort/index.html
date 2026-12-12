@@ -91,8 +91,8 @@
       <p><span class="stars">★ 4.8</span> from 2,000+ Google reviews &middot; Open 10:00 AM to 8:00 PM, every day</p>
       <div class="btns">
         <a class="btn" href="tel:+919400333894">Call +91 94003 33894</a>
-        <a class="btn ghost" href="https://wa.me/919400333894?text=Hi%20L%20Studio%20East%20Fort%2C%20I%20would%20like%20to%20book%20an%20appointment." rel="noopener">Book on WhatsApp</a>
-        <a class="btn ghost" href="https://maps.google.com/?cid=4665332854729018495" rel="noopener">Directions</a>
+        <a class="btn ghost" href="https://wa.me/919400333894?text=Hi%20L%20Studio%20East%20Fort%2C%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener">Book on WhatsApp</a>
+        <a class="btn ghost" href="https://maps.google.com/?cid=4665332854729018495" target="_blank" rel="noopener">Directions</a>
       </div>
     </div>
   </section>
@@ -106,7 +106,7 @@
         <div><strong>Address</strong>Fathima Nagar, East Fort, Nellikunnu, Thrissur, Kerala 680005</div>
         <div><strong>Phone &amp; WhatsApp</strong><a href="tel:+919400333894">+91 94003 33894</a></div>
         <div><strong>Opening hours</strong>10:00 AM to 8:00 PM, every day</div>
-        <div><strong>Google rating</strong>★ 4.8 (2,000+ reviews) &middot; <a href="https://maps.google.com/?cid=4665332854729018495" rel="noopener">read reviews</a></div>
+        <div><strong>Google rating</strong>★ 4.8 (2,000+ reviews) &middot; <a href="https://maps.google.com/?cid=4665332854729018495" target="_blank" rel="noopener" data-track="none">read reviews</a></div>
       </div>
     </section>
 
@@ -150,7 +150,7 @@
         <p class="lead">Fathima Nagar, East Fort, Nellikunnu, Thrissur, Kerala 680005.</p>
         <p class="lead">We are an easy drive from Swaraj Round and serve clients from East Fort (Kizhakkekotta), Nellikunnu, Fathima Nagar, Ollukkara and the rest of central Thrissur.</p>
         <div class="btns" style="margin-top:20px">
-          <a class="btn dark" href="https://maps.google.com/?cid=4665332854729018495" rel="noopener">Open in Google Maps</a>
+          <a class="btn dark" href="https://maps.google.com/?cid=4665332854729018495" target="_blank" rel="noopener">Open in Google Maps</a>
           <a class="btn dark" href="tel:+919400333894">Call the salon</a>
         </div>
       </div>
@@ -188,8 +188,8 @@
 
   <div class="sticky">
     <a href="tel:+919400333894" style="background:var(--gold-bright);color:var(--ink)">Call now</a>
-    <a href="https://wa.me/919400333894?text=Hi%20L%20Studio%20East%20Fort%2C%20I%20would%20like%20to%20book%20an%20appointment." rel="noopener" style="background:#1f7a4d;color:#fff">WhatsApp</a>
-    <a href="https://maps.google.com/?cid=4665332854729018495" rel="noopener" style="background:var(--ink);color:#fff">Directions</a>
+    <a href="https://wa.me/919400333894?text=Hi%20L%20Studio%20East%20Fort%2C%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener" style="background:#1f7a4d;color:#fff">WhatsApp</a>
+    <a href="https://maps.google.com/?cid=4665332854729018495" target="_blank" rel="noopener" style="background:var(--ink);color:#fff">Directions</a>
   </div>
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1552659762939038');fbq('track','PageView');</script>
 <script>/*
@@ -252,14 +252,20 @@
   }
 
   // type: call | whatsapp | directions | booking
-  window.trackLead = function (type, salon) {
+  // done (optional) runs once the hits are sent, or after 800 ms at most.
+  window.trackLead = function (type, salon, done) {
+    var finished = false;
+    function finish() { if (!finished && done) { finished = true; done(); } }
     var now = Date.now();
-    if (last[type] && now - last[type] < 1500) return; // ignore double taps
+    if (last[type] && now - last[type] < 1500) { finish(); return; } // ignore double taps
     last[type] = now;
+    if (done) setTimeout(finish, 800);
     var params = { salon: salon || 'website', page_path: location.pathname, transport_type: 'beacon' };
     window.dataLayer.push({ event: 'salon_' + type, salon: params.salon });
     gtag('event', GA4_EVENT[type], params);
-    if (ADS_ID && ADS_LABELS[type]) gtag('event', 'conversion', { send_to: ADS_ID + '/' + ADS_LABELS[type] });
+    if (ADS_ID && ADS_LABELS[type]) {
+      gtag('event', 'conversion', { send_to: ADS_ID + '/' + ADS_LABELS[type], transport_type: 'beacon', event_callback: finish });
+    } else { setTimeout(finish, 0); }
     if (typeof window.fbq === 'function') window.fbq('track', META_EVENT[type], { content_name: params.salon });
   };
 
@@ -272,9 +278,20 @@
 
   document.addEventListener('click', function (e) {
     var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
-    if (!a) return;
+    if (!a || a.getAttribute('data-track') === 'none') return;
     var t = typeOf(a.getAttribute('href') || '');
-    if (t) window.trackLead(t, salonFrom(a));
+    if (!t) return;
+    // A link that replaces this page (WhatsApp/Maps in the same tab) can kill
+    // the hit before it is sent, so hold the navigation until it is out.
+    var sameTab = t !== 'call' && (a.target || '').toLowerCase() !== '_blank' &&
+      !e.defaultPrevented && !e.ctrlKey && !e.metaKey && !e.shiftKey && e.button === 0;
+    if (sameTab) {
+      e.preventDefault();
+      var href = a.href;
+      window.trackLead(t, salonFrom(a), function () { location.href = href; });
+    } else {
+      window.trackLead(t, salonFrom(a));
+    }
   }, true);
 })();
 </script>
