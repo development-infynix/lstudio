@@ -1,0 +1,4 @@
+# Cloudflare redirects (vercel.json is ignored on this host).
+/gallery       /         301
+/memberships   /menu     301
+/faq           /contact  301
