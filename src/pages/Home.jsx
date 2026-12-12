@@ -10,15 +10,15 @@ import { Search, MapPin, Phone, ArrowLeft, ArrowRight, Quote, Plus, Minus } from
 import { motion } from 'framer-motion';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import store from '../assets/beauty.png';
-import store1 from '../assets/crafted.png';
-import store3 from '../assets/premium.png';
+import store from '../assets/beauty.webp';
+import store1 from '../assets/crafted.webp';
+import store3 from '../assets/premium.webp';
 import store4 from '../assets/store6.webp';
 import store5 from '../assets/loriel.webp';
 import store6 from '../assets/nail.webp';
 import store7 from '../assets/store3.webp';
 import store8 from '../assets/store.webp';
-import bannerImg from '../assets/banner2.png';
+import bannerImg from '../assets/banner2.webp';
 import signatureImg from '../assets/unnamed.webp';
 import vitaminoImg from '../assets/Vitamino.jpg';
 import loriel1Img from '../assets/Loriel1.webp';
@@ -26,113 +26,32 @@ import lissImg from '../assets/Liss.jpg';
 import oiImg from '../assets/oi.webp';
 import loveImg from '../assets/love.jpg';
 import oialliImg from '../assets/oialli.webp';
-import spaImg from '../assets/spa.png';
-import bridal2Img from '../assets/bridal2.png';
-import hairstylingImg from '../assets/hairstyling.png';
+import spaImg from '../assets/spa.webp';
+import bridal2Img from '../assets/bridal2.webp';
+import hairstylingImg from '../assets/hairstyling.webp';
 import TestimonialSlider from '../components/TestimonialSlider';
 import BannerSection from '../components/BannerSection';
 import AOS from 'aos';
 import 'aos/dist/aos.css';
+import { organizationSchema } from '../data/salons';
 
 const siteUrl = 'https://www.lstudiosalons.in';
 const pageTitle = 'Best Salon in Thrissur | L Studio Family Salon';
-const pageDescription = 'Looking for the best salon in Thrissur? Visit L Studio Family Salon for professional haircuts, hair spa, hair botox, keratin treatment, hair colouring, skincare and beauty services.';
-const pageImage = `${siteUrl}/assets/blacklogo-D.png`;
+const pageDescription = 'L Studio Family Salon, Thrissur: haircuts, hair spa, Botox, keratin, colour, facials and bridal at East Fort and Sobha City Mall. Rated 4.8 by 3,700+ Google reviewers.';
+const pageImage = `${siteUrl}/og-image.jpg`;
 
 const structuredData = {
   '@context': 'https://schema.org',
-  '@type': 'BeautySalon',
-  name: 'L Studio Family Salon',
-  image: pageImage,
-  '@id': siteUrl,
-  url: siteUrl,
-  telephone: '+91-9400333894',
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: 'Fathima Nagar',
-    addressLocality: 'Thrissur',
-    addressRegion: 'Kerala',
-    postalCode: '680001',
-    addressCountry: 'IN'
-  },
-  geo: {
-    '@type': 'GeoCoordinates',
-    latitude: 10.5276,
-    longitude: 76.2144
-  },
-  openingHoursSpecification: [
+  '@graph': [
     {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-      opens: '09:30',
-      closes: '20:00'
+      '@type': 'WebSite',
+      '@id': `${siteUrl}/#website`,
+      name: 'L Studio Premium Family Salon',
+      url: siteUrl,
+      publisher: { '@id': `${siteUrl}/#organization` },
     },
-    {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: 'Sunday',
-      opens: '10:00',
-      closes: '19:00'
-    }
+    organizationSchema,
   ],
-  priceRange: '₹₹',
-  currenciesAccepted: 'INR',
-  paymentAccepted: 'Cash, Credit Card, UPI',
-  areaServed: {
-    '@type': 'City',
-    name: 'Thrissur'
-  },
-  hasOfferCatalog: {
-    '@type': 'OfferCatalog',
-    name: 'Salon Services',
-    itemListElement: [
-      {
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Service',
-          name: 'Hair Styling & Cuts'
-        }
-      },
-      {
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Service',
-          name: 'Hair Treatments (Spa, Botox, Keratin)'
-        }
-      },
-      {
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Service',
-          name: 'Hair Colouring & Highlights'
-        }
-      },
-      {
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Service',
-          name: 'Makeup & Bridal Services'
-        }
-      },
-      {
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Service',
-          name: 'Skin Care & Facials'
-        }
-      },
-      {
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Service',
-          name: 'Spa & Wellness'
-        }
-      }
-    ]
-  },
-  sameAs: [
-    'https://www.facebook.com/lstudiofamilysalon',
-    'https://www.instagram.com/lstudiofamilysalon'
-  ]
 };
 
 
@@ -391,10 +310,10 @@ const Home = () => {
                 <span className={styles.replicaBannerScript}>Family Salon</span>
               </h2>
               <div className={styles.replicaBannerDesc}>
-                <p>We have a total of 4 branches, one of which<br/>is situated in Sobha City mall and boasts an<br/>impressive entrance space on the ground floor.</p>
-                <p>Additionally, we have plans to open 2 more<br/>branches in the near future, located in Cochin<br/>and Calicut.</p>
+                <p>Two salons in Thrissur: our original studio in<br/>Fathima Nagar, East Fort, and a ground-floor<br/>studio at the entrance of Sobha City Mall.</p>
+                <p>Same team training, same premium brands<br/>and the same price menu at both, open<br/>every day from 10 AM.</p>
               </div>
-              <button className={styles.replicaBannerBtn} id="home-banner-view-more-btn">VIEW MORE</button>
+              <button className={styles.replicaBannerBtn} id="home-banner-view-more-btn" onClick={() => navigate("/contact")}>FIND A SALON</button>
             </div>
           </div>
         </div>

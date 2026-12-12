@@ -10,7 +10,7 @@ import { menuCategories } from '../data/menuCategories';
 const siteUrl = 'https://www.lstudiosalons.in';
 const pageTitle = 'Service Catalogue 2026 | L Studio Premium Family Salon';
 const pageDescription = 'Explore the 2026 service catalogue and pricing for L Studio Premium Family Salon in Thrissur.';
-const pageImage = `${siteUrl}/assets/blacklogo-D.png`;
+const pageImage = `${siteUrl}/og-image.jpg`;
 
 const structuredData = {
   '@context': 'https://schema.org',
@@ -244,7 +244,7 @@ function Menu() {
             <p>East Fort, Thrissur</p>
             <p>+91 940 033 3894</p>
             <br />
-            <p>Shoba City Mall</p>
+            <p>Sobha City Mall</p>
             <p>+91 999 538 3895</p>
           </div>
         </div>

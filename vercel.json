@@ -1,5 +1,47 @@
 {
+  "redirects": [
+    {
+      "source": "/subdomains/eastfort/:path*",
+      "destination": "https://eastfortthrissur.lstudiosalons.in/",
+      "permanent": true,
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?lstudiosalons\\.in"
+        }
+      ]
+    },
+    {
+      "source": "/subdomains/shobhacity/:path*",
+      "destination": "https://sobhacitythrissur.lstudiosalons.in/",
+      "permanent": true,
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?lstudiosalons\\.in"
+        }
+      ]
+    },
+    {
+      "source": "/gallery",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/memberships",
+      "destination": "/menu",
+      "permanent": true
+    },
+    {
+      "source": "/faq",
+      "destination": "/contact",
+      "permanent": true
+    }
+  ],
   "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
   ]
 }

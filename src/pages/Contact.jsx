@@ -4,59 +4,24 @@ import styles from './Contact.module.css';
 import Button from '../components/Button';
 import { motion } from 'framer-motion';
 import emailjs from '@emailjs/browser';
+import { salons, email, organizationSchema } from '../data/salons';
 
 const siteUrl = 'https://www.lstudiosalons.in';
 const pageTitle = 'Contact L Studio | Family Salon in Thrissur, Kerala';
-const pageDescription = 'Contact L Studio Family Salon in Thrissur, Kerala, for salon enquiries, appointments and location details. Get in touch with our team for professional salon care.';
-const pageImage = `${siteUrl}/assets/blacklogo-D.png`;
+const pageDescription = 'Book at L Studio Family Salon in Thrissur: East Fort (Fathima Nagar, +91 94003 33894) or Sobha City Mall, Puzhakkal (+91 99953 83895). Open every day from 10 AM.';
+const pageImage = `${siteUrl}/og-image.jpg`;
 
 const structuredData = {
   '@context': 'https://schema.org',
-  '@type': 'ContactPage',
-  name: 'Contact L Studio Family Salon',
-  description: pageDescription,
-  url: `${siteUrl}/contact`,
-  mainEntity: {
-    '@type': 'BeautySalon',
-    name: 'L Studio Family Salon',
-    url: siteUrl,
-    telephone: '+91-9400333894',
-    email: 'lstudio.ef@gmail.com',
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: 'Fathima Nagar',
-      addressLocality: 'Thrissur',
-      addressRegion: 'Kerala',
-      postalCode: '680001',
-      addressCountry: 'IN'
+  '@graph': [
+    {
+      '@type': 'ContactPage',
+      name: 'Contact L Studio Family Salon',
+      description: pageDescription,
+      url: `${siteUrl}/contact`,
     },
-    openingHoursSpecification: [
-      {
-        '@type': 'OpeningHoursSpecification',
-        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-        opens: '09:30',
-        closes: '20:00'
-      },
-      {
-        '@type': 'OpeningHoursSpecification',
-        dayOfWeek: 'Sunday',
-        opens: '10:00',
-        closes: '19:00'
-      }
-    ],
-    location: {
-      '@type': 'Place',
-      name: 'L Studio Family Salon - Thrissur Flagship',
-      address: {
-        '@type': 'PostalAddress',
-        streetAddress: 'Fathima Nagar',
-        addressLocality: 'Thrissur',
-        addressRegion: 'Kerala',
-        postalCode: '680001',
-        addressCountry: 'IN'
-      }
-    }
-  }
+    organizationSchema,
+  ],
 };
 
 const Contact = () => {
@@ -179,47 +144,25 @@ return (
             {/* Info Side */}
             <div className={styles.infoContainer}>
               <div className={styles.infoBlock}>
-                <h3 className={styles.sectionTitle}>Our Sanctuaries</h3>
-                
-                <div className={styles.location}>
-                  <h4>THRISSUR (FLAGSHIP)</h4>
-                  <p>Fathima Nagar<br/>Thrissur, Kerala</p>
-                </div>
-                
-                <div className={styles.location}>
-                  <h4>EDAPPAL</h4>
-                  <p>Main Branch<br/>Edappal, Kerala</p>
-                </div>
-                
-                <div className={styles.location}>
-                  <h4>PATTAMBI</h4>
-                  <p>City Center<br/>Pattambi, Kerala</p>
-                </div>
-                
-                <div className={styles.location}>
-                  <h4>K MALL KAKKATIL</h4>
-                  <p>Premium Lounge<br/>Kakkatil, Kerala</p>
-                </div>
-                
-                <div className={styles.location}>
-                  <h4>PERUMPILAVU</h4>
-                  <p>Coming Soon...</p>
-                </div>
+                <h3 className={styles.sectionTitle}>Our Thrissur Salons</h3>
+                {salons.map((salon) => (
+                  <div className={styles.location} key={salon.id}>
+                    <h4>{salon.short.toUpperCase()}</h4>
+                    <p>
+                      {salon.street}<br />
+                      {salon.locality}, Kerala {salon.postalCode}<br />
+                      <a href={`tel:${salon.phone}`} className={styles.emailLink}>{salon.phoneDisplay}</a><br />
+                      {salon.hours}<br />
+                      <a href={salon.url} className={styles.emailLink}>Salon page</a>{' · '}
+                      <a href={salon.maps} target="_blank" rel="noopener noreferrer" className={styles.emailLink}>Directions</a>
+                    </p>
+                  </div>
+                ))}
               </div>
 
               <div className={styles.infoBlock}>
                 <h3 className={styles.sectionTitle}>General Inquiries</h3>
-                <p style={{ marginBottom: '10px' }}><a href="tel:+919400333894" className={styles.emailLink}>+91 9400333894</a></p>
-                <p style={{ marginBottom: '10px' }}><a href="tel:+919995383895" className={styles.emailLink}>+91 9995383895</a></p>
-                <a href="mailto:lstudio.ef@gmail.com" className={styles.emailLink}>lstudio.ef@gmail.com</a>
-              </div>
-
-              <div className={styles.infoBlock}>
-                <h3 className={styles.sectionTitle}>Hours of Operation</h3>
-                <ul className={styles.hoursList}>
-                  <li><span>Monday - Saturday</span> <span>9:30 AM - 8:00 PM</span></li>
-                  <li><span>Sunday</span> <span>10:00 AM - 7:00 PM</span></li>
-                </ul>
+                <a href={`mailto:${email}`} className={styles.emailLink}>{email}</a>
               </div>
             </div>
 

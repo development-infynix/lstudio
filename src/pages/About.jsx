@@ -8,51 +8,27 @@ import image1 from '../assets/store4.webp';
 import image2 from '../assets/store1.webp';
 import image5 from '../assets/store5.webp';
 import image6 from '../assets/store6.webp';
+import { organizationSchema, salons } from '../data/salons';
+
+const studios = salons.map((s) => ({ name: `L Studio ${s.short}`, url: s.url }));
 
 const siteUrl = 'https://www.lstudiosalons.in';
 const pageTitle = 'About L Studio | Family Salon in Thrissur, Kerala';
-const pageDescription = 'Get to know L Studio Family Salon in Thrissur — our East Fort and Shoba City studios offer professional hair styling, grooming and beauty care, with one uncompromising standard across both.';
-const pageImage = `${siteUrl}/assets/blacklogo-D.png`;
-
-const studios = [
-  { name: 'L Studio East Fort', url: 'https://eastfortthrissur.lstudiosalons.in' },
-  { name: 'L Studio Shoba City', url: 'https://sobhacitythrissur.lstudiosalons.in' },
-];
+const pageDescription = 'Get to know L Studio Family Salon in Thrissur — our East Fort and Sobha City Mall studios offer professional hair styling, grooming and beauty care, with one uncompromising standard across both.';
+const pageImage = `${siteUrl}/og-image.jpg`;
 
 const structuredData = {
   '@context': 'https://schema.org',
-  '@type': 'AboutPage',
-  name: 'About L Studio Family Salon',
-  description: pageDescription,
-  url: `${siteUrl}/about`,
-  mainEntity: {
-    '@type': 'BeautySalon',
-    name: 'L Studio Family Salon',
-    url: siteUrl,
-    foundingDate: '2012',
-    location: {
-      '@type': 'Place',
-      address: {
-        '@type': 'PostalAddress',
-        streetAddress: 'Fathima Nagar',
-        addressLocality: 'Thrissur',
-        addressRegion: 'Kerala',
-        postalCode: '680001',
-        addressCountry: 'IN'
-      }
+  '@graph': [
+    {
+      '@type': 'AboutPage',
+      name: 'About L Studio Family Salon',
+      description: pageDescription,
+      url: `${siteUrl}/about`,
+      about: { '@id': `${siteUrl}/#organization` },
     },
-    branch: studios.map((studio) => ({
-      '@type': 'BeautySalon',
-      name: studio.name,
-      url: studio.url,
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: 'Thrissur',
-        addressRegion: 'Kerala',
-        addressCountry: 'IN'
-      }
-    }))
-  }
+    organizationSchema,
+  ],
 };
 
 /* -------------------------------------------------------------------- */
@@ -76,7 +52,7 @@ const milestones = [
   {
     tag: 'Today',
     title: 'Two Studios, One Standard',
-    copy: '100 talented professionals now carry the L Studio name forward across two Thrissur homes — East Fort and Shoba City. Same care, same standard, two addresses.',
+    copy: '100 talented professionals now carry the L Studio name forward across two Thrissur homes — East Fort and Sobha City Mall. Same care, same standard, two addresses.',
     links: studios
   },
 ];
@@ -167,7 +143,7 @@ const About = () => {
               <p>
                 That single idea grew into one of Kerala&#8217;s leading names in beauty and
                 wellness. Today, L Studio welcomes clients at two homes in Thrissur —
-                East Fort and Shoba City — carried forward by a team of 100 talented
+                East Fort and Sobha City Mall — carried forward by a team of 100 talented
                 professionals who keep one uncompromising standard across both.
               </p>
 

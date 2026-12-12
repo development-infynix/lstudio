@@ -2,8 +2,8 @@ import React from 'react';
 import styles from './BannerSection.module.css';
 
 // Import images
-import banner1 from '../assets/cre.png';
-import banner2 from '../assets/blue.png';
+import banner1 from '../assets/cre.webp';
+import banner2 from '../assets/blue.webp';
 
 const BannerSection = () => {
   return (

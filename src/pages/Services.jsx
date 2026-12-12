@@ -9,7 +9,7 @@ import { menuCategories } from '../data/menuCategories';
 const siteUrl = 'https://www.lstudiosalons.in';
 const pageTitle = 'Service Catalogue 2026 | L Studio Premium Family Salon';
 const pageDescription = 'Explore the complete 2026 service catalogue and pricing for L Studio Premium Family Salon in Thrissur.';
-const pageImage = `${siteUrl}/assets/blacklogo-D.png`;
+const pageImage = `${siteUrl}/og-image.jpg`;
 
 const structuredData = {
   '@context': 'https://schema.org',

@@ -1,4 +1,5 @@
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Link, useLocation } from 'react-router-dom';
+import { Helmet } from 'react-helmet-async';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Home from './pages/Home';
@@ -12,6 +13,21 @@ import ScrollToTop from './components/ScrollToTop';
 import SiteUnavailable from './components/SiteUnavailable';
 
 const SHOW_SITE_UNAVAILABLE = false;
+
+function NotFound() {
+  return (
+    <section style={{ minHeight: '60vh', display: 'grid', placeItems: 'center', textAlign: 'center', padding: '120px 24px' }}>
+      <Helmet>
+        <title>Page not found | L Studio Family Salon</title>
+        <meta name="robots" content="noindex" />
+      </Helmet>
+      <div>
+        <h1>Page not found</h1>
+        <p>This page has moved. Visit our <Link to="/">home page</Link>, <Link to="/menu">price menu</Link> or <Link to="/contact">contact page</Link>.</p>
+      </div>
+    </section>
+  );
+}
 
 function AppContent() {
   const location = useLocation();
@@ -28,6 +44,7 @@ function AppContent() {
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/menu" element={<Menu />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
       {!isMenuPage && <Footer />}
