@@ -25,7 +25,7 @@ export const menuCategories = [
           { name: 'Molecular Treatment', price: '₹2,500*' },
           { name: 'Olaplex Treatment', price: '₹2,999*' },
           { name: 'Cysteine Complex', price: '₹2,999*' },
-          { name: 'Botox Treatment', price: '₹3,499*' },
+          { name: 'Hair Repair Treatment', price: '₹3,499*' },
           { name: 'Kera Smooth', price: '₹3,999*' },
           { name: 'Global Highlights', price: '₹4,999*' },
         ],
@@ -86,7 +86,7 @@ export const menuCategories = [
         name: 'Hair Protein Treatments',
         items: [
           { name: 'Keratin Treatment', price: '₹8,999*' },
-          { name: 'Botox Treatment', price: '₹9,999*' },
+          { name: 'Hair Repair Treatment', price: '₹9,999*' },
           { name: 'Cysteine Complex', price: '₹9,999*' },
           { name: 'Copa Cobana', price: '₹11,999' },
           { name: 'Brazilian Treatment', price: '₹11,999*' },

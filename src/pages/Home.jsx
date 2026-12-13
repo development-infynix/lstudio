@@ -37,7 +37,7 @@ import { organizationSchema } from '../data/salons';
 
 const siteUrl = 'https://www.lstudiosalons.in';
 const pageTitle = 'Best Salon in Thrissur | L Studio Family Salon';
-const pageDescription = 'L Studio Family Salon, Thrissur: haircuts, hair spa, Botox, keratin, colour, facials and bridal at East Fort and Sobha City Mall. Rated 4.8 by 3,700+ Google reviewers.';
+const pageDescription = 'L Studio Family Salon, Thrissur: haircuts, hair spa, keratin, smoothening, colour, facials and bridal at East Fort and Sobha City Mall. Rated 4.8 by 3,700+ Google reviewers.';
 const pageImage = `${siteUrl}/og-image.jpg`;
 
 const structuredData = {
